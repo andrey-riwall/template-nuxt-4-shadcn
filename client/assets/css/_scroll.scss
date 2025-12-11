@@ -1,0 +1,91 @@
+$track: transparent;
+$thumb: #fff;
+
+/* Общие стили для скроллбара (работает в Firefox 64+) */
+html {
+  scrollbar-color: $thumb $track; /* thumb and track color */
+  scrollbar-width: thin;
+}
+
+/* Для WebKit-браузеров (Chrome, Safari, Edge) */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: $track;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: $thumb;
+  border-radius: 10px;
+  border: 3px solid $track;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: $thumb;
+}
+
+/* Для старых версий Edge (до Chromium) */
+@supports (-ms-overflow-style: none) {
+  html {
+    -ms-overflow-style: none; /* Убираем стандартный скролл */
+  }
+  
+  body {
+    scrollbar-base-color: $track;
+    scrollbar-face-color: $thumb;
+    scrollbar-track-color: $track;
+    -ms-scrollbar-base-color: $track;
+    -ms-scrollbar-face-color: $thumb;
+    -ms-scrollbar-track-color: $track;
+  }
+}
+
+/* Фикс для Safari < 14.1 */
+@media not all and (min-resolution:.001dpcm) {
+  @supports (-webkit-appearance:none) and (stroke-color:transparent) {
+    ::-webkit-scrollbar-thumb {
+      border-width: 2.5px; /* Уменьшаем бордер для старых Safari */
+    }
+  }
+}
+
+/* Фикс для мобильных устройств */
+@media (pointer: coarse) {
+  ::-webkit-scrollbar {
+    width: 6px; /* Уменьшаем для touch-устройств */
+  }
+}
+
+/* Фикс для Firefox на Windows */
+@-moz-document url-prefix() {
+  html {
+    scrollbar-color: $thumb $track;
+  }
+  body {
+    overflow-y: auto; /* Предотвращает мерцание в некоторых случаях */
+  }
+}
+
+/* Багфикс для IE11 */
+@media all and (-ms-high-contrast: none), (-ms-high-contrast: active) {
+  body {
+    scrollbar-base-color: $track;
+    scrollbar-face-color: $thumb;
+    scrollbar-track-color: $track;
+    scrollbar-arrow-color: $thumb;
+  }
+}
+
+/* Отключение кастомного скролла для print */
+@media print {
+  html {
+    scrollbar-width: auto !important;
+  }
+  ::-webkit-scrollbar {
+    display: none !important;
+  }
+}
